@@ -1,50 +1,42 @@
-import json
-from datetime import datetime
-from pathlib import Path
-
 from src.config.cities import CITIES
 from src.extract.weather_client import WeatherClient
+from src.utils.file_manager import FileManager
 from src.utils.logger import get_logger
 
 
 logger = get_logger()
 
 
-def save_raw_data(city_name, data):
-    raw_path = Path("data/raw")
-    raw_path.mkdir(parents=True, exist_ok=True)
-
-    filename = f"{city_name}_{datetime.now().strftime('%Y%m%d_%H%M%S')}.json"
-
-    file_path = raw_path / filename
-
-    with open(file_path, "w", encoding="utf-8") as file:
-        json.dump(data, file, indent=4)
-
-    return file_path
-
-
 def main():
-
-    logger.info("Starting weather extraction")
+    """
+    Executes the extraction of meteorological data.
+    """
 
     client = WeatherClient()
+
+    file_manager = FileManager()
+
+    logger.info("Starting weather extraction...")
 
     for city_key, city in CITIES.items():
 
         logger.info(f"Extracting data for {city['name']}")
 
         weather_data = client.get_weather(
-            city["latitude"],
-            city["longitude"]
+            latitude=city["latitude"],
+            longitude=city["longitude"]
         )
 
-        file_path = save_raw_data(
+        filepath = file_manager.save_json(
             city["name"],
             weather_data
         )
 
-        logger.info(f"Saved raw data: {file_path}")
+        logger.success(
+            f"{city['name']} saved successfully -> {filepath}"
+        )
+
+    logger.success("Weather extraction finished successfully.")
 
 
 if __name__ == "__main__":

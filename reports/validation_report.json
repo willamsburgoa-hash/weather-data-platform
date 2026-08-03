@@ -1,0 +1,52 @@
+{
+    "processed_files": 9,
+    "valid_files": 9,
+    "invalid_files": 0,
+    "details": [
+        {
+            "file": "cobija_20260803_142905.json",
+            "valid": true,
+            "errors": []
+        },
+        {
+            "file": "cochabamba_20260803_142903.json",
+            "valid": true,
+            "errors": []
+        },
+        {
+            "file": "la_paz_20260803_142903.json",
+            "valid": true,
+            "errors": []
+        },
+        {
+            "file": "oruro_20260803_142904.json",
+            "valid": true,
+            "errors": []
+        },
+        {
+            "file": "potosí_20260803_142904.json",
+            "valid": true,
+            "errors": []
+        },
+        {
+            "file": "santa_cruz_20260803_142903.json",
+            "valid": true,
+            "errors": []
+        },
+        {
+            "file": "sucre_20260803_142904.json",
+            "valid": true,
+            "errors": []
+        },
+        {
+            "file": "tarija_20260803_142904.json",
+            "valid": true,
+            "errors": []
+        },
+        {
+            "file": "trinidad_20260803_142905.json",
+            "valid": true,
+            "errors": []
+        }
+    ]
+}
