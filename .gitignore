@@ -1,19 +1,15 @@
-# Virtual environment
-.venv/
-
-# Python cache
 __pycache__/
 *.pyc
 
-# VS Code
-.vscode/
-
-# Environment variables
 .env
 
-# Logs
 logs/
 
-# OS files
-.DS_Store
-Thumbs.db
+data/raw/
+data/validated/
+data/rejected/
+data/silver/
+
+reports/
+
+.vscode/
