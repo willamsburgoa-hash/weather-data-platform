@@ -5,7 +5,6 @@ from pathlib import Path
 from src.validation.weather_validator import WeatherValidator
 from src.utils.logger import get_logger
 
-
 logger = get_logger()
 
 
@@ -39,7 +38,7 @@ class ValidationRunner:
             "processed_files": 0,
             "valid_files": 0,
             "invalid_files": 0,
-            "details": []
+            "details": [],
         }
 
         for file in json_files:
@@ -53,11 +52,7 @@ class ValidationRunner:
 
                 report["processed_files"] += 1
 
-                destination = (
-                    self.validated_path
-                    if valid
-                    else self.rejected_path
-                )
+                destination = self.validated_path if valid else self.rejected_path
 
                 shutil.copy2(file, destination / file.name)
 
@@ -74,11 +69,7 @@ class ValidationRunner:
                     logger.error(f"{file.name} -> INVALID")
 
                 report["details"].append(
-                    {
-                        "file": file.name,
-                        "valid": valid,
-                        "errors": errors
-                    }
+                    {"file": file.name, "valid": valid, "errors": errors}
                 )
 
             except Exception as e:
@@ -89,12 +80,7 @@ class ValidationRunner:
 
         with open(report_file, "w", encoding="utf-8") as f:
 
-            json.dump(
-                report,
-                f,
-                indent=4,
-                ensure_ascii=False
-            )
+            json.dump(report, f, indent=4, ensure_ascii=False)
 
         logger.success("Validation finished.")
 

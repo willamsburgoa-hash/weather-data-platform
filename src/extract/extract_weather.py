@@ -3,7 +3,6 @@ from src.extract.weather_client import WeatherClient
 from src.utils.file_manager import FileManager
 from src.utils.logger import get_logger
 
-
 logger = get_logger()
 
 
@@ -23,18 +22,12 @@ def main():
         logger.info(f"Extracting data for {city['name']}")
 
         weather_data = client.get_weather(
-            latitude=city["latitude"],
-            longitude=city["longitude"]
+            latitude=city["latitude"], longitude=city["longitude"]
         )
 
-        filepath = file_manager.save_json(
-            city["name"],
-            weather_data
-        )
+        filepath = file_manager.save_json(city["name"], weather_data)
 
-        logger.success(
-            f"{city['name']} saved successfully -> {filepath}"
-        )
+        logger.success(f"{city['name']} saved successfully -> {filepath}")
 
     logger.success("Weather extraction finished successfully.")
 

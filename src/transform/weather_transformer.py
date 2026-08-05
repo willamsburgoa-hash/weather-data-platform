@@ -29,12 +29,8 @@ class WeatherTransformer:
 
         dataframe.insert(2, "longitude", data["longitude"])
 
-        dataframe["timestamp"] = pd.to_datetime(
-            dataframe["timestamp"]
-        )
+        dataframe["timestamp"] = pd.to_datetime(dataframe["timestamp"])
 
-        dataframe = dataframe.sort_values(
-            "timestamp"
-        ).reset_index(drop=True)
+        dataframe = dataframe.sort_values("timestamp").reset_index(drop=True)
 
         return dataframe

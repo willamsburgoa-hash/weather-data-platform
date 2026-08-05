@@ -16,7 +16,7 @@ class WeatherValidator:
         "timezone_abbreviation",
         "elevation",
         "hourly_units",
-        "hourly"
+        "hourly",
     ]
 
     REQUIRED_HOURLY_FIELDS = [
@@ -26,12 +26,12 @@ class WeatherValidator:
         "precipitation",
         "cloud_cover",
         "pressure_msl",
-        "wind_speed_10m"
+        "wind_speed_10m",
     ]
 
     def validate(self, data: dict) -> Tuple[bool, List[str]]:
         """
-        
+
         Validates the JSON downloaded from Open-Meteo..
 
         Returns

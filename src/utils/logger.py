@@ -14,7 +14,7 @@ def get_logger():
     logger.add(
         sys.stdout,
         level="INFO",
-        format="{time:YYYY-MM-DD HH:mm:ss} | {level} | {message}"
+        format="{time:YYYY-MM-DD HH:mm:ss} | {level} | {message}",
     )
 
     return logger

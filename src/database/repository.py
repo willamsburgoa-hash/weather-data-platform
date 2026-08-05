@@ -88,6 +88,4 @@ class WeatherRepository:
 
         conn.close()
 
-        logger.success(
-            f"Inserted {inserted} new rows."
-        )
+        logger.success(f"Inserted {inserted} new rows.")

@@ -20,9 +20,7 @@ class DatabaseManager:
 
         conn = self.connection.connect()
 
-        conn.set_isolation_level(
-            ISOLATION_LEVEL_AUTOCOMMIT
-        )
+        conn.set_isolation_level(ISOLATION_LEVEL_AUTOCOMMIT)
 
         cursor = conn.cursor()
 
@@ -32,7 +30,7 @@ class DatabaseManager:
             FROM pg_database
             WHERE datname = %s;
             """,
-            (self.config.database,)
+            (self.config.database,),
         )
 
         exists = cursor.fetchone() is not None
@@ -47,36 +45,26 @@ class DatabaseManager:
 
         if self.database_exists():
 
-            logger.info(
-                f"Database '{self.config.database}' already exists."
-            )
+            logger.info(f"Database '{self.config.database}' already exists.")
 
             return
 
-        logger.info(
-            f"Creating database '{self.config.database}'..."
-        )
+        logger.info(f"Creating database '{self.config.database}'...")
 
         conn = self.connection.connect()
 
-        conn.set_isolation_level(
-            ISOLATION_LEVEL_AUTOCOMMIT
-        )
+        conn.set_isolation_level(ISOLATION_LEVEL_AUTOCOMMIT)
 
         cursor = conn.cursor()
 
-        cursor.execute(
-            f'CREATE DATABASE "{self.config.database}"'
-        )
+        cursor.execute(f'CREATE DATABASE "{self.config.database}"')
 
         cursor.close()
 
         conn.close()
 
-        logger.success(
-            f"Database '{self.config.database}' created successfully."
-        )
-    
+        logger.success(f"Database '{self.config.database}' created successfully.")
+
     def create_tables(self):
 
         logger.info("Creating tables...")
@@ -85,8 +73,7 @@ class DatabaseManager:
 
         cursor = conn.cursor()
 
-        cursor.execute(
-        """
+        cursor.execute("""
         CREATE TABLE IF NOT EXISTS weather_data (
 
             id SERIAL PRIMARY KEY,
@@ -109,10 +96,12 @@ class DatabaseManager:
 
             latitude DOUBLE PRECISION,
 
-            longitude DOUBLE PRECISION
+            longitude DOUBLE PRECISION,
+
+            CONSTRAINT weather_data_unique
+                UNIQUE (city, timestamp)
         );
-        """
-        )
+        """)
 
         conn.commit()
 

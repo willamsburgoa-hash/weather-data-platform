@@ -44,8 +44,6 @@ class DatabaseConnection:
             password=self.config.password,
         )
 
-        logger.success(
-            f"Connected to database '{self.config.database}'."
-        )
+        logger.success(f"Connected to database '{self.config.database}'.")
 
         return connection

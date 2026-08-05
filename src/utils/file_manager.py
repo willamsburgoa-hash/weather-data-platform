@@ -37,11 +37,6 @@ class FileManager:
         filepath = self.base_path / filename
 
         with open(filepath, "w", encoding="utf-8") as file:
-            json.dump(
-                data,
-                file,
-                ensure_ascii=False,
-                indent=4
-            )
+            json.dump(data, file, ensure_ascii=False, indent=4)
 
         return filepath
