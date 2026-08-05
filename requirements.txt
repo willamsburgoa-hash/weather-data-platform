@@ -6,6 +6,7 @@ comm==0.2.3
 debugpy==1.8.20
 decorator==5.2.1
 executing==2.2.1
+greenlet==3.5.4
 idna==3.18
 ipykernel==7.2.0
 ipython==9.12.0
@@ -23,6 +24,7 @@ parso==0.8.6
 platformdirs==4.9.6
 prompt_toolkit==3.0.52
 psutil==7.2.2
+psycopg2-binary==2.9.12
 pure_eval==0.2.3
 pyarrow==25.0.0
 Pygments==2.20.0
@@ -31,9 +33,11 @@ python-dotenv==1.2.2
 pyzmq==27.1.0
 requests==2.34.2
 six==1.17.0
+SQLAlchemy==2.0.51
 stack-data==0.6.3
 tornado==6.5.5
 traitlets==5.14.3
+typing_extensions==4.16.0
 tzdata==2026.3
 urllib3==2.7.0
 wcwidth==0.6.0
