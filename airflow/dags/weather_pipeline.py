@@ -2,18 +2,19 @@ from datetime import datetime, timedelta
 from src.tasks.data_quality_task import run as data_quality_task
 from airflow import DAG
 from airflow.operators.python import PythonOperator
-
+from src.tasks.analytics_task import run as analytics_task
 from src.tasks.extract_task import run as extract_task
 from src.tasks.transform_task import run as transform_task
 from src.tasks.database_task import run as database_task
 from src.tasks.load_task import run as load_task
-
+from src.tasks.gold_task import run as gold_task
 
 default_args = {
     "owner": "willams",
     "depends_on_past": False,
     "retries": 2,
     "retry_delay": timedelta(minutes=1),
+    "execution_timeout": timedelta(minutes=10),
 }
 
 
@@ -30,6 +31,7 @@ with DAG(
     extract = PythonOperator(
         task_id="extract_weather",
         python_callable=extract_task,
+        retries=2,
     )
 
     transform = PythonOperator(
@@ -51,5 +53,14 @@ with DAG(
         task_id="check_data_quality",
         python_callable=data_quality_task,
     )
+    
+    gold = PythonOperator(
+        task_id="build_gold_layer",
+        python_callable=gold_task,
+    )
+    analytics = PythonOperator(
+        task_id="build_analytics_layer",
+        python_callable=analytics_task,
+    )
 
-    extract >> transform >> database >> load >> data_quality
+    extract >> transform >> database >> load >> data_quality >> gold >> analytics
